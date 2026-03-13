@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Studio Essência | Cartão Interativo</title>
+<meta name="description" content="Cartão digital do Studio Essência - Agende seu horário." />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--primary:#5f8f7a;
+--accent:#9fc5b3;
+--bg:#f4f7f5;
+--card:#ffffff;
+--shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+*{box-sizing:border-box}
+
+body{
+font-family:Poppins,sans-serif;
+margin:0;
+background:linear-gradient(180deg,#f8fbf9,#eef4f1);
+color:#2d2d2d;
+position:relative;
+}
+
+body::before{
+content:"";
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:70%;
+height:70%;
+background-image:url("studio-essencia-logo.jpg");
+background-repeat:no-repeat;
+background-position:center;
+background-size:contain;
+opacity:0.05;
+pointer-events:none;
+z-index:0;
+}
+
+.container{
+position:relative;
+z-index:1;
+max-width:440px;
+margin:auto;
+padding:40px 22px 50px;
+text-align:center;
+}
+
+.logo{
+width:130px;
+border-radius:50%;
+box-shadow:var(--shadow);
+margin-bottom:10px;
+}
+
+h1{
+margin:8px 0 2px;
+font-weight:600;
+letter-spacing:1px;
+color:#406b5a;
+}
+
+.subtitle{
+font-size:13px;
+letter-spacing:1px;
+color:#6c7c75;
+margin-bottom:10px;
+}
+
+.verse{
+font-size:12px;
+font-style:italic;
+color:#6f7f78;
+margin-bottom:25px;
+line-height:1.5;
+}
+
+.btn{
+display:block;
+width:100%;
+margin:12px 0;
+padding:15px;
+border-radius:14px;
+text-decoration:none;
+font-weight:500;
+background:linear-gradient(135deg,var(--primary),#4f7c69);
+color:white;
+box-shadow:var(--shadow);
+transition:all .25s ease;
+}
+
+.buttons-row{
+display:flex;
+gap:10px;
+margin-bottom:10px;
+}
+
+.buttons-row .btn{
+width:50%;
+margin:0;
+text-align:center;
+display:flex;
+align-items:center;
+justify-content:center;
+background:none;
+box-shadow:none;
+padding:10px;
+}
+
+.btn img{
+width:26px;
+height:26px;
+}
+
+.btn:hover{
+transform:translateY(-2px);
+box-shadow:0 14px 35px rgba(0,0,0,0.12);
+}
+
+.section{
+margin-top:40px;
+background:rgba(255,255,255,0.85);
+backdrop-filter:blur(6px);
+padding:22px;
+border-radius:18px;
+box-shadow:var(--shadow);
+}
+
+.section h2{
+margin-top:0;
+font-size:18px;
+color:#406b5a;
+}
+
+.days{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:18px;
+}
+
+.day{
+background:white;
+padding:15px;
+border-radius:12px;
+box-shadow:var(--shadow);
+cursor:pointer;
+font-weight:500;
+transition:.2s;
+}
+
+.day:hover{
+transform:scale(1.03);
+}
+
+.hours{
+margin-top:20px;
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.hour{
+margin:6px;
+padding:9px 15px;
+border-radius:20px;
+border:none;
+background:var(--primary);
+color:white;
+cursor:pointer;
+font-size:13px;
+box-shadow:var(--shadow);
+}
+
+.hour:hover{
+transform:scale(1.05);
+}
+
+.hour.ocupado{
+background:#cfcfcf;
+cursor:not-allowed;
+box-shadow:none;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:18px;
+}
+
+.gallery img{
+width:100%;
+border-radius:14px;
+object-fit:cover;
+box-shadow:var(--shadow);
+transition:transform .25s ease;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+footer{
+margin-top:45px;
+font-size:12px;
+color:#7c8b84;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<img src="studio-essencia-logo.jpg" class="logo" alt="Studio Essência" style="width:160px;border-radius:50%;">
+<h1>Studio Essência</h1>
+<div class="subtitle">Design de Sobrancelhas</div>
+<div id="mensagemBiblica" class="verse"></div>
+
+<div class="buttons-row">
+<a class="btn" href="https://wa.me/5512982242638" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+</a>
+<a class="btn" href="https://www.instagram.com/studioessencia.oficial" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
+</a>
+</div>
+
+<div class="section">
+<h2>Agendar Horário</h2>
+<div id="dias" class="days"></div>
+<div id="horarios" class="hours"></div>
+</div>
+
+<div class="section">
+<h2>Portfólio</h2>
+<div class="gallery">
+<img src="foto1.jpg">
+<img src="foto2.jpg">
+<img src="foto3.jpg">
+<img src="foto4.jpg">
+</div>
+</div>
+
+<footer>
+Studio Essência © 2026
+</footer>
+
+</div>
+
+<script>
+
+const agenda={
+"Terça":["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00","18:00"],
+"Quarta":["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00","18:00"],
+"Quinta":["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00","18:00"],
+"Sexta":["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00","18:00"],
+"Sábado":["09:00","10:00","11:00","12:00","13:00","14:00"]
+}
+
+let reservas=JSON.parse(localStorage.getItem("studioReservas")||"[]")
+
+function salvar(){
+localStorage.setItem("studioReservas",JSON.stringify(reservas))
+}
+
+function renderDias(){
+
+const container=document.getElementById("dias")
+container.innerHTML=""
+
+Object.keys(agenda).forEach(dia=>{
+
+const div=document.createElement("div")
+div.className="day"
+div.textContent=dia
+
+div.onclick=()=>mostrarHorarios(dia)
+
+container.appendChild(div)
+
+})
+
+}
+
+function mostrarHorarios(dia){
+
+const container=document.getElementById("horarios")
+container.innerHTML=""
+
+agenda[dia].forEach(h=>{
+
+const chave=`${dia}-${h}`
+const ocupado=reservas.find(r=>r.slot===chave)
+
+const btn=document.createElement("button")
+btn.className="hour"
+
+if(ocupado){
+btn.textContent=h
+btn.classList.add("ocupado")
+btn.disabled=true
+}else{
+btn.textContent=h
+btn.onclick=()=>agendar(dia,h)
+}
+
+container.appendChild(btn)
+
+})
+
+}
+
+function agendar(dia,hora){
+
+const nome=prompt("Seu nome")
+if(!nome)return
+
+const telefone=prompt("Seu WhatsApp")
+if(!telefone)return
+
+const slot=`${dia}-${hora}`
+
+reservas.push({slot,nome,telefone})
+
+salvar()
+
+mostrarHorarios(dia)
+
+const msg=encodeURIComponent(`Agendamento ${dia} às ${hora} - ${nome}`)
+
+window.open(`https://wa.me/5512982242638?text=${msg}`)
+
+}
+
+function mensagemDoDia(){
+const versiculos=[
+"“Entrega o teu caminho ao Senhor; confia nele, e Ele tudo fará.” — Salmos 37:5",
+"“O Senhor é a minha força e o meu escudo.” — Salmos 28:7",
+"“Tudo posso naquele que me fortalece.” — Filipenses 4:13",
+"“Os que confiam no Senhor renovam as suas forças.” — Isaías 40:31",
+"“O Senhor te abençoe e te guarde.” — Números 6:24",
+"“Este é o dia que o Senhor fez; alegremo-nos.” — Salmos 118:24"
+]
+
+const hoje=new Date().getDate()
+const indice=hoje % versiculos.length
+
+const el=document.getElementById("mensagemBiblica")
+if(el) el.textContent=versiculos[indice]
+}
+
+document.addEventListener("DOMContentLoaded",()=>{
+renderDias()
+mensagemDoDia()
+})
+
+</script>
+
+</body>
+</html>
